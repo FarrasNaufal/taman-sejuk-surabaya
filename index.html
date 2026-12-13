@@ -529,6 +529,19 @@ ol.langkah li{margin:0 0 10px;font-size:16px;color:#2f4446}
 @media (hover:none),(max-width:700px){.pratinjau{display:none}}
 @media (max-width:700px){.juara{grid-template-columns:1fr !important}.jcard{width:100%}.mm-slot{width:60px;height:74px}}
 @media (prefers-reduced-motion:reduce){.mm .badan,.mm .bahu,.mm .kilau,.mm .tetes{animation:none !important}}
+
+/* angka berhitung + stabilo */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hitung{display:inline-block;font-variant-numeric:tabular-nums;text-align:inherit}
+.angka b span,#konteks .resmi .angka b span{display:inline;font:inherit;color:inherit;line-height:inherit;margin:0;letter-spacing:inherit}
+.angka b span.hitung,#konteks .resmi .angka b span.hitung{display:inline-block}
+.angka b span.sr-only,#konteks .resmi .angka b span.sr-only{position:absolute}
+p b.stabilo{--sto:rgba(111,192,180,.42);background-image:linear-gradient(var(--sto),var(--sto));background-repeat:no-repeat;
+  background-position:0 92%;background-size:0% 38%;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  padding:0 2px;margin:0 -2px;transition:background-size .9s cubic-bezier(.16,1,.3,1)}
+p b.stabilo.panas{--sto:rgba(196,87,58,.24)}
+p b.stabilo.nyala{background-size:100% 38%}
+@media (prefers-reduced-motion:reduce){p b.stabilo{transition:none;background-size:100% 38%}}
 </style>
 </head>
 <body>
@@ -1893,6 +1906,75 @@ document.querySelectorAll(".jcard[data-gaya]").forEach(c => c.querySelector(".mm
 })();
 
 document.getElementById("dlGeo").onclick = () => download("taman_surabaya_spci.geojson", JSON.stringify({...D.taman, features: D.taman.features.map(f => { const {pcd, x, y, ...pr} = f.properties; return {...f, properties: pr}; })}), "application/geo+json");
+})();
+
+/* ===== Angka berhitung & stabilo: berjalan sekali saat terlihat ===== */
+(function hitungNaik(){
+  const kurang = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const RE = /\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g;
+  const baca = t => parseFloat(t.replace(/\./g,"").replace(",", "."));
+  const tulis = (v, tok) => {
+    const des = (tok.split(",")[1] || "").length, ribu = /\.\d{3}/.test(tok);
+    let [a, b] = v.toFixed(des).split(".");
+    if(ribu) a = a.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return b ? a + "," + b : a;
+  };
+  // bungkus setiap angka dalam elemen; teks utuh tetap dibaca pembaca layar
+  function siapkan(el){
+    const asli = el.textContent;
+    const jalan = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const simpul = []; while(jalan.nextNode()) simpul.push(jalan.currentNode);
+    const daftar = [];
+    simpul.forEach(n => {
+      const t = n.nodeValue; if(!RE.test(t)) return; RE.lastIndex = 0;
+      const frag = document.createDocumentFragment(); let i = 0, m;
+      while((m = RE.exec(t))){
+        if(m.index > i) frag.append(t.slice(i, m.index));
+        const sp = document.createElement("span"); sp.className = "hitung"; sp.textContent = m[0];
+        frag.append(sp); daftar.push({sp, tok:m[0], akhir:baca(m[0])}); i = m.index + m[0].length;
+      }
+      if(i < t.length) frag.append(t.slice(i));
+      n.replaceWith(frag);
+    });
+    if(!daftar.length) return null;
+    const wadah = document.createElement("span"); wadah.setAttribute("aria-hidden","true");
+    while(el.firstChild) wadah.append(el.firstChild);
+    const sr = document.createElement("span"); sr.className = "sr-only"; sr.textContent = asli;
+    el.append(sr, wadah);
+    // kunci lebar akhir agar baris tidak bergeser selama berhitung
+    daftar.forEach(d => { d.sp.style.minWidth = d.sp.getBoundingClientRect().width + "px"; d.sp.textContent = tulis(0, d.tok); });
+    return daftar;
+  }
+  const mudah = x => x === 1 ? 1 : 1 - Math.pow(2, -10 * x);   // ease-out eksponensial
+  function mainkan(daftar, tunda){
+    const lama = 1100;
+    setTimeout(() => {
+      const t0 = performance.now();
+      (function langkah(t){
+        const k = Math.min(1, (t - t0) / lama), e = mudah(k);
+        daftar.forEach(d => d.sp.textContent = k === 1 ? d.tok : tulis(d.akhir * e, d.tok));
+        if(k < 1) requestAnimationFrame(langkah);
+      })(t0);
+    }, tunda);
+  }
+  const angka = [...document.querySelectorAll(".angka b, .jcard .num")];
+  const LINGKUP = "header .lead, #konteks, #cerita .step, #kesimpulan";
+  const stabilo = [...document.querySelectorAll("p b")].filter(b => b.closest(LINGKUP) && !/^\d+\.$/.test(b.textContent.trim()));
+  stabilo.forEach(b => { b.classList.add("stabilo"); if(b.closest("#konteks .kb")) b.classList.add("panas"); });
+  if(kurang) return;
+  const target = new Map();
+  // hanya angka di awal teks tebal yang berhitung; label dan tanggal dibiarkan
+  [...angka, ...stabilo].forEach(el => target.set(el, /^[−-]?\d/.test(el.textContent.trim()) ? siapkan(el) : null));
+  // jeda bertahap antarsaudara (maks 3 langkah) agar deret kartu terbaca sebagai deret
+  const urut = el => { const sib = [...el.parentElement.parentElement.children].indexOf(el.parentElement); return Math.min(Math.max(sib,0),3) * 90; };
+  const ob = new IntersectionObserver(en => en.forEach(e => {
+    if(!e.isIntersecting) return; ob.unobserve(e.target);
+    const el = e.target, d = target.get(el), awal = el.closest("header") ? 450 : 0;
+    const tunda = awal + (el.matches(".angka b, .jcard .num") ? urut(el) : 0);
+    if(d) mainkan(d, tunda);
+    if(el.classList.contains("stabilo")) setTimeout(() => el.classList.add("nyala"), tunda + 120);
+  }), {threshold:.6});
+  target.forEach((_, el) => ob.observe(el));
 })();
 </script>
 </body>
