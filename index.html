@@ -489,6 +489,46 @@ ol.langkah li{margin:0 0 10px;font-size:16px;color:#2f4446}
 .viz .muncul{opacity:0;transition:opacity .5s}
 .viz.main .muncul{opacity:1}
 @media (prefers-reduced-motion:reduce){.viz .pohon,.viz .batang,.viz .muncul{transition:none}}
+
+/* ===== maskot mini & pratinjau di kartu juara ===== */
+.jcard{position:relative}
+.jbaris{display:flex;align-items:flex-end;gap:12px;width:100%;margin-top:auto}
+.jbaris p{flex:1;margin-top:8px}
+.jcard .num{margin-bottom:2px}
+.mm-slot{flex:none;width:66px;height:82px;pointer-events:none;margin:0 -6px -8px 0}
+.mm{width:100%;height:100%;overflow:visible}
+.mm .badan,.mm .bahu,.mm .kilau{transform-box:view-box}
+.mm .badan{transform-origin:60px 146px}
+.mm-juara .badan{animation:mmLompat 2.6s ease-in-out infinite}
+@keyframes mmLompat{0%,62%,100%{transform:translateY(0)}70%{transform:translateY(-11px)}78%{transform:translateY(0)}84%{transform:translateY(-6px)}90%{transform:translateY(0)}}
+.mm-juara .kilau{transform-box:fill-box;transform-origin:center;animation:mmKilau 1.3s ease-in-out infinite}
+@keyframes mmKilau{50%{transform:scale(.35) rotate(45deg)}}
+.mm-kecil .badan{animation:mmPop 2.8s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes mmPop{0%,60%,100%{transform:scale(.8)}72%{transform:scale(.95)}84%{transform:scale(.8)}}
+.mm-kecil .ekstra{animation:mmKedip 2.8s infinite}
+@keyframes mmKedip{0%,62%,100%{opacity:0}74%,86%{opacity:1}}
+.mm-biasa .bahu{transform-origin:60px 100px;animation:mmBahu 3.2s ease-in-out infinite}
+@keyframes mmBahu{0%,55%,100%{transform:translateY(0)}65%,80%{transform:translateY(-8px)}}
+.mm-biasa .badan{animation:mmGoyang 5s ease-in-out infinite;transform-origin:60px 146px}
+@keyframes mmGoyang{50%{transform:rotate(-3deg)}}
+.mm-kaget .badan{animation:mmGetar 2.6s linear infinite}
+@keyframes mmGetar{0%,58%,100%{transform:translateX(0)}60%,64%,68%,72%,76%{transform:translateX(-2.5px)}62%,66%,70%,74%,78%{transform:translateX(2.5px)}}
+.mm-kaget .tetes{animation:tetes 1.1s ease-in infinite}
+.jcard:hover .mm .badan,.jcard:focus-visible .mm .badan,.jcard:hover .mm .bahu,.jcard:focus-visible .mm .bahu{animation-duration:1.1s}
+.juara-wrap{position:relative}
+.pratinjau{position:absolute;z-index:20;top:calc(100% + 12px);left:0;width:560px;max-width:100%;display:grid;grid-template-columns:330px 1fr;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(20,41,44,.16);overflow:hidden;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .18s,transform .18s}
+.pratinjau.tampil{opacity:1;transform:translateY(0)}
+.pr-peta{position:relative;width:330px;height:230px;overflow:hidden;background:#d9dfdc}
+.pr-tiles img{position:absolute;width:256px;height:256px;max-width:none}
+.pr-garis{position:absolute;inset:0;width:100%;height:100%}
+.pr-atr{position:absolute;left:6px;bottom:4px;font-size:10.5px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.pr-info{padding:16px 18px;font-size:14px;color:#2f4446;line-height:1.5}
+.pr-info b.nm{display:block;font-size:17px;color:#14292c;margin:6px 0 2px}
+.pr-info .ang{font-size:24px;font-weight:700;letter-spacing:-.01em}
+.pr-info .ket{font-size:13px;color:#3d5553;margin-top:6px}
+@media (hover:none),(max-width:700px){.pratinjau{display:none}}
+@media (max-width:700px){.juara{grid-template-columns:1fr !important}.jcard{width:100%}.mm-slot{width:60px;height:74px}}
+@media (prefers-reduced-motion:reduce){.mm .badan,.mm .bahu,.mm .kilau,.mm .tetes{animation:none !important}}
 </style>
 </head>
 <body>
@@ -743,11 +783,17 @@ ol.langkah li{margin:0 0 10px;font-size:16px;color:#2f4446}
   <div class="wrap">
     <h2>Juara dan kejutan dari 37 objek</h2>
     <p class="intro">Klik kartu untuk membuka rapornya.</p>
+    <div class="juara-wrap">
     <div class="juara">
-      <button class="jcard" type="button" data-id="way/119354933"><div class="tag" style="color:#0f5866">Juara sejuk</div><h3>Taman Flora</h3><div class="num">5,68 °C</div><p>Selisih tertinggi, padahal luasnya hanya 3,4 ha.</p></button>
-      <button class="jcard" type="button" data-id="way/284939382"><div class="tag" style="color:#1d6f6c">Kecil tapi sejuk</div><h3>Taman Bungkul</h3><div class="num">2,77 °C</div><p>Hanya 1,6 ha, tetapi lebih sejuk daripada banyak taman yang jauh lebih luas.</p></button>
-      <button class="jcard" type="button" data-id="way/70220613"><div class="tag" style="color:#46605f">Si luas yang biasa saja</div><h3>Kenjeran Park</h3><div class="num">0,24 °C</div><p>Objek terluas (80,2 ha), tetapi selisih suhunya nyaris nol.</p></button>
-      <button class="jcard" type="button" data-id="way/448087886"><div class="tag" style="color:#a8452c">Paling mengejutkan</div><h3>Taman Remaja Surabaya</h3><div class="num">−2,66 °C</div><p>Permukaannya lebih panas daripada lingkungan sekitarnya.</p></button>
+      <button class="jcard" type="button" data-id="way/119354933" data-gaya="juara"><div class="tag" style="color:#0f5866">Juara sejuk</div><h3>Taman Flora</h3><div class="num">5,68 °C</div><div class="jbaris"><p>Selisih tertinggi, padahal luasnya hanya 3,4 ha.</p><span class="mm-slot" aria-hidden="true"></span></div></button>
+      <button class="jcard" type="button" data-id="way/284939382" data-gaya="kecil"><div class="tag" style="color:#1d6f6c">Kecil tapi sejuk</div><h3>Taman Bungkul</h3><div class="num">2,77 °C</div><div class="jbaris"><p>Hanya 1,6 ha, tetapi lebih sejuk daripada banyak taman yang jauh lebih luas.</p><span class="mm-slot" aria-hidden="true"></span></div></button>
+      <button class="jcard" type="button" data-id="way/70220613" data-gaya="biasa"><div class="tag" style="color:#46605f">Si luas yang biasa saja</div><h3>Kenjeran Park</h3><div class="num">0,24 °C</div><div class="jbaris"><p>Objek terluas (80,2 ha), tetapi selisih suhunya nyaris nol.</p><span class="mm-slot" aria-hidden="true"></span></div></button>
+      <button class="jcard" type="button" data-id="way/448087886" data-gaya="kaget"><div class="tag" style="color:#a8452c">Paling mengejutkan</div><h3>Taman Remaja Surabaya</h3><div class="num">−2,66 °C</div><div class="jbaris"><p>Permukaannya lebih panas daripada lingkungan sekitarnya.</p><span class="mm-slot" aria-hidden="true"></span></div></button>
+    </div>
+    <div class="pratinjau" id="pratinjau" aria-hidden="true">
+      <div class="pr-peta"><div class="pr-tiles"></div><svg class="pr-garis"></svg><span class="pr-atr">Citra: Esri, Maxar, Earthstar Geographics · batas: © OpenStreetMap</span></div>
+      <div class="pr-info"></div>
+    </div>
     </div>
   </div>
 </section>
@@ -1777,6 +1823,73 @@ Object.entries(SAY_BARU).forEach(([id,[m,t,to]]) => new IntersectionObserver(en 
       if(window.RINDANG) RINDANG.custom("artiB","senang","Di peta: sekitar Mangrove biru, sudah dingin. Pantas selisihnya kecil.","#vizSekitar");
     } else if(e.boundingClientRect.top > 0){ applyStep("arti", true); }
   }),{threshold:.5}).observe(sekitar);
+})();
+
+
+/* ================= Maskot mini di kartu juara ================= */
+function maskotMini(g){
+  const daun = g === "kaget" ? ["#86c26f","#93cc7d"] : ["#4fa35a","#5cb566"];
+  const sx = g === "biasa" ? 1.28 : 1;
+  const mata = g === "biasa" ? `<path d="M42 57 h11 M67 57 h11" stroke="#14292c" stroke-width="3.2" stroke-linecap="round"/>`
+    : g === "kaget" ? `<circle cx="48" cy="55" r="7" fill="#fff" stroke="#14292c" stroke-width="2"/><circle cx="72" cy="55" r="7" fill="#fff" stroke="#14292c" stroke-width="2"/><circle cx="48" cy="56" r="3" fill="#14292c"/><circle cx="72" cy="56" r="3" fill="#14292c"/>`
+    : `<ellipse cx="48" cy="56" rx="4.6" ry="6" fill="#14292c"/><ellipse cx="72" cy="56" rx="4.6" ry="6" fill="#14292c"/><circle cx="49.5" cy="54" r="1.6" fill="#fff"/><circle cx="73.5" cy="54" r="1.6" fill="#fff"/>`;
+  const mulut = {juara:`<path d="M48 67 Q60 82 72 67 Z" fill="#14292c"/><path d="M53 72 Q60 77 67 72" fill="#f08a7a"/>`,
+                 kecil:`<path d="M50 68 Q60 77 70 68" stroke="#14292c" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+                 biasa:`<path d="M51 71 h18" stroke="#14292c" stroke-width="3" stroke-linecap="round"/>`,
+                 kaget:`<ellipse cx="60" cy="72" rx="6" ry="8" fill="#14292c"/>`}[g];
+  const lengan = {juara:`<path d="M48 104 Q34 92 28 74" stroke="#8a5a3b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M72 104 Q86 92 92 74" stroke="#8a5a3b" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="27" cy="71" r="5" fill="#4fa35a"/><circle cx="93" cy="71" r="5" fill="#4fa35a"/>`,
+                  kecil:`<path d="M48 106 Q36 112 32 122" stroke="#8a5a3b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M72 104 Q90 100 94 84" stroke="#8a5a3b" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="90" y="70" width="8" height="14" rx="4" fill="#4fa35a"/>`,
+                  biasa:`<g class="bahu"><path d="M48 104 Q30 100 24 92" stroke="#8a5a3b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M72 104 Q90 100 96 92" stroke="#8a5a3b" stroke-width="7" fill="none" stroke-linecap="round"/></g>`,
+                  kaget:`<path d="M48 104 Q34 90 36 66" stroke="#8a5a3b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M72 104 Q86 90 84 66" stroke="#8a5a3b" stroke-width="7" fill="none" stroke-linecap="round"/>`}[g];
+  const ekstra = {juara:`<g class="ekstra"><path class="kilau" d="M14 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#f2b84b"/><path class="kilau" style="animation-delay:.4s" d="M104 22 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#f2b84b"/></g>`,
+                  kecil:`<g class="ekstra"><path d="M100 46 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#6fc0b4"/></g>`,
+                  biasa:`<text class="ekstra" x="92" y="30" font-size="22" font-weight="800" fill="#46605f">…</text>`,
+                  kaget:`<g class="ekstra"><path class="tetes" d="M90 38 q-5 7 0 11 q5 -4 0 -11 Z" fill="#6fc3e8"/><path class="tetes" style="animation-delay:.5s" d="M28 40 q-5 7 0 11 q5 -4 0 -11 Z" fill="#6fc3e8"/><text x="98" y="22" font-size="24" font-weight="800" fill="#c4573a">!</text></g>`}[g];
+  const medali = g === "juara" ? `<path d="M54 92 L60 104 L66 92" stroke="#0f5866" stroke-width="3" fill="none"/><circle cx="60" cy="110" r="7" fill="#f2b84b" stroke="#c98f1e" stroke-width="2"/>` : "";
+  return `<svg class="mm mm-${g}" viewBox="0 0 120 150"><g class="badan">
+    <ellipse cx="60" cy="146" rx="28" ry="4" fill="#14292c" opacity=".12"/>
+    <path d="M50 96 Q48 122 44 142 L54 142 Q57 124 60 112 Q63 124 66 142 L76 142 Q72 122 70 96 Z" fill="#8a5a3b"/>
+    ${lengan}
+    <g transform="translate(60 50) scale(${sx} 1) translate(-60 -50)">
+      <circle cx="60" cy="50" r="38" fill="${daun[0]}"/><circle cx="30" cy="62" r="20" fill="${daun[0]}"/><circle cx="90" cy="62" r="20" fill="${daun[0]}"/>
+      <circle cx="44" cy="24" r="18" fill="${daun[1]}"/><circle cx="78" cy="22" r="17" fill="${daun[1]}"/></g>
+    ${mata}<ellipse cx="40" cy="67" rx="5" ry="3" fill="#f08a7a" opacity="${g==='kaget'?0.9:0.6}"/><ellipse cx="80" cy="67" rx="5" ry="3" fill="#f08a7a" opacity="${g==='kaget'?0.9:0.6}"/>
+    ${mulut}${medali}</g>${ekstra}</svg>`;
+}
+document.querySelectorAll(".jcard[data-gaya]").forEach(c => c.querySelector(".mm-slot").innerHTML = maskotMini(c.dataset.gaya));
+
+/* ================= Pratinjau citra satelit saat kursor di atas kartu ================= */
+(function(){
+  const pr = document.getElementById("pratinjau"), tiles = pr.querySelector(".pr-tiles"), garis = pr.querySelector(".pr-garis"), info = pr.querySelector(".pr-info");
+  const W = 330, H = 230, T = 256;
+  const merc = (lon, lat, z) => { const n = T * Math.pow(2, z), r = lat*Math.PI/180; return [(lon+180)/360*n, (1 - Math.log(Math.tan(r) + 1/Math.cos(r))/Math.PI)/2*n]; };
+  function tampil(c){
+    const p = byId[c.dataset.id], g = D.taman.features.find(f => f.properties.id === p.id).geometry;
+    const rings = g.type === "Polygon" ? [g.coordinates[0]] : g.coordinates.map(pl => pl[0]);
+    const all = rings.flat(), b0 = all.map(([x,y]) => merc(x,y,0));
+    const bw = Math.max(...b0.map(v=>v[0])) - Math.min(...b0.map(v=>v[0])), bh = Math.max(...b0.map(v=>v[1])) - Math.min(...b0.map(v=>v[1]));
+    const z = Math.max(12, Math.min(18, Math.floor(Math.log2(Math.min((W-70)/bw, (H-60)/bh)))));
+    const px = all.map(([x,y]) => merc(x,y,z)), cx = (Math.min(...px.map(v=>v[0])) + Math.max(...px.map(v=>v[0])))/2, cy = (Math.min(...px.map(v=>v[1])) + Math.max(...px.map(v=>v[1])))/2;
+    const ox = cx - W/2, oy = cy - H/2; tiles.innerHTML = "";
+    for(let tx = Math.floor(ox/T); tx <= Math.floor((ox+W)/T); tx++) for(let ty = Math.floor(oy/T); ty <= Math.floor((oy+H)/T); ty++){
+      const im = new Image(); im.alt = ""; im.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`;
+      im.style.left = (tx*T - ox) + "px"; im.style.top = (ty*T - oy) + "px"; tiles.appendChild(im); }
+    garis.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    garis.innerHTML = rings.map(r => `<path d="${r.map(([x,y],i) => { const [a,b] = merc(x,y,z); return (i?"L":"M") + (a-ox).toFixed(1) + "," + (b-oy).toFixed(1); }).join("")}Z" fill="rgba(255,210,63,.14)" stroke="#ffd23f" stroke-width="3" stroke-linejoin="round"/>`).join("");
+    const arah = p.spci >= 0 ? `${fmt(p.spci)} °C lebih dingin` : `${fmt(-p.spci)} °C lebih panas`;
+    info.innerHTML = `<span class="badge" style="background:${WARNA[p.kelas]};color:${p.kelas==="Rendah"||p.kelas==="Sedang"?"#14292c":"#fff"}">${labelKelas(p.kelas)}</span>
+      <b class="nm">${p.nama}</b><div class="ang" style="color:${p.spci>=0?"#0f5866":"#a8452c"}">${arah}</div>
+      <div>daripada lingkungan 500 m di sekitarnya</div><div class="ket">Luas ${fmt(p.luas,1)} ha · NDVI ${fmt(p.ndvi)}<br>Klik kartu untuk membuka rapor lengkap.</div>`;
+    const wrap = pr.parentElement, r = c.getBoundingClientRect(), wr = wrap.getBoundingClientRect(), lebar = Math.min(560, wr.width);
+    pr.style.left = Math.max(0, Math.min(wr.width - lebar, r.left - wr.left)) + "px";
+    pr.classList.add("tampil");
+  }
+  const sembunyi = () => pr.classList.remove("tampil");
+  document.querySelectorAll(".jcard").forEach(c => {
+    c.addEventListener("mouseenter", () => tampil(c)); c.addEventListener("mouseleave", sembunyi);
+    c.addEventListener("focus", () => { if(matchMedia("(hover:hover)").matches) tampil(c); }); c.addEventListener("blur", sembunyi);
+    c.addEventListener("click", sembunyi);
+  });
 })();
 
 document.getElementById("dlGeo").onclick = () => download("taman_surabaya_spci.geojson", JSON.stringify({...D.taman, features: D.taman.features.map(f => { const {pcd, x, y, ...pr} = f.properties; return {...f, properties: pr}; })}), "application/geo+json");
