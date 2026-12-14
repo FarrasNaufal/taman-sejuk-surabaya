@@ -1553,7 +1553,7 @@ function diSurabaya(lon,lat){ const g = D.kota.features[0].geometry; const polys
   return polys.some(poly => { const ring = poly[0]; let ins=false; for(let i=0,j=ring.length-1;i<ring.length;j=i++){ const [xi,yi]=ring[i],[xj,yj]=ring[j];
     if(((yi>lat)!==(yj>lat)) && (lon < (xj-xi)*(lat-yi)/(yj-yi)+xi)) ins=!ins; } return ins; }); }
 const msg = t => document.getElementById("routeMsg").innerHTML = t;
-const GKEY = "";
+const GKEY = "AIzaSyAcBa1qhCr8fCJj2s7_bqyNz_s6Vrs7iTM";
 function dekodePolyline(str){ let i=0, lat=0, lng=0, out=[];
   while(i < str.length){ for(const k of [0,1]){ let b, sh=0, r=0; do{ b = str.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while(b >= 32);
     const dv = (r & 1) ? ~(r >> 1) : (r >> 1); if(k===0) lat += dv; else lng += dv; } out.push([lng/1e5, lat/1e5]); } return out; }
