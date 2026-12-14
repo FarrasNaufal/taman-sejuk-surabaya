@@ -701,6 +701,95 @@ html.ada-pembuka{overflow:hidden}
 .pb-judul p{margin:6px 0 0;font-size:16px;color:#46605f}
 .pb-lewati{position:absolute;right:18px;bottom:18px;border:1px solid var(--line);background:#fff;color:#2f4446;font:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer}
 @media (max-width:600px){.pb-adegan{gap:14px;height:190px}.pb-pohon,.pb-rindang,.pb-daun-baru{width:120px;height:150px}.pb-matahari{left:-40px;top:-58px;width:72px;height:72px}.pb-angka{font-size:28px}.pb-termo{min-width:120px}}
+#petaMini .mini-hit{fill:none;pointer-events:all;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#petaMini .mini-dot{transition:opacity .15s}
+#petaMini g:hover .mini-dot{opacity:1}
+#petaMini .mini-dot:focus{outline:none}
+#petaMini .mini-dot:focus-visible{stroke:#14292c;stroke-width:3px}
+.hari-ini{max-width:540px;margin:-12px 0 24px;font-size:15.5px;line-height:1.5}
+.hari-ini small{display:block;margin-top:4px;font-size:12.5px}
+@media (max-width:600px){.hari-ini{font-size:14.5px;margin:-10px 0 20px}}
+/* ===== PAKET B: NASKAH WARNA PEMBUKA ===== */
+/* Peran warna
+   bara        #240b07  kanvas sampul (suhu 60 C: dunia yang berteriak)
+   bara-2      #4a1409  pendar panas di balik peta
+   krem-panas  #fff1e6  judul di atas bara
+   pasir       #f2d3c2  paragraf pembuka di atas bara
+   abu-bara    #d6a893  byline, skala
+   api         #ff8a4c  aksi utama, garis fokus
+   jingga      #ff9b5e  penekanan judul
+   kertas      #fbf0e9  permukaan #konteks dan #wilayah (berbicara)
+   tinta       #2b1510  judul dan garis tebal di atas kertas
+   tinta-2     #4d2f25  paragraf di atas kertas
+   tinta-3     #6e4535  sumber dan keterangan kecil
+   garis       #e5cbbd  garis pemisah tipis
+   karat       #a3401f  angka panas dalam kliping */
+
+/* ---------- sampul: berteriak ---------- */
+header.herofull{background:radial-gradient(ellipse 70% 80% at 72% 55%,#4a1409 0%,#240b07 70%);color:#fff1e6}
+header.herofull ::selection{background:#ff8a4c;color:#240b07}
+header.herofull .bg img{filter:saturate(1.08) contrast(1.04)}
+header.herofull .bg:after{background:linear-gradient(90deg,rgba(36,11,7,.97) 0%,rgba(36,11,7,.94) 40%,rgba(36,11,7,.55) 64%,rgba(36,11,7,.12) 86%,rgba(36,11,7,0) 100%)}
+header.herofull .herotext{max-width:650px}
+header.herofull h1{color:#fff1e6;font-size:clamp(36px,5.3vw,66px);line-height:1.02;letter-spacing:-.032em;font-weight:800;margin:0 0 22px}
+header.herofull h1 em{color:#ff9b5e}
+header.herofull .lead{color:#f2d3c2;max-width:560px}
+header.herofull .lead b{color:#fff;font-weight:700}
+header.herofull .lead b.stabilo{--sto:rgba(255,112,56,.55)}
+header.herofull .lead b.stabilo:nth-of-type(2){--sto:rgba(111,192,180,.42)}
+header.herofull .lead b.stabilo.panas{--sto:rgba(255,112,56,.55)}
+header.herofull p.hari-ini{margin:-8px 0 26px;max-width:560px;font-size:15px;line-height:1.5;color:#f2d3c2;padding-top:12px;border-top:1px solid rgba(255,155,94,.32)}
+header.herofull p.hari-ini b{color:#ffb98c;font-weight:700;font-variant-numeric:tabular-nums}
+header.herofull p.hari-ini a{color:#fff1e6;text-underline-offset:3px;text-decoration-color:rgba(255,155,94,.7)}
+header.herofull p.hari-ini a:hover{text-decoration-color:#ff9b5e}
+header.herofull .btn{background:transparent;color:#fff1e6;border:1.5px solid rgba(255,214,190,.55);transition:background-color .2s,border-color .2s}
+header.herofull .btn:hover{background:rgba(255,241,230,.08);border-color:#ffd6be}
+header.herofull .btn.primary{background:#ff8a4c;border-color:#ff8a4c;color:#240b07;font-weight:700}
+header.herofull .btn.primary:hover{background:#ffa36f;border-color:#ffa36f}
+header.herofull a:focus-visible{outline:3px solid #fff1e6;outline-offset:2px;box-shadow:0 0 0 2px #240b07}
+header.herofull .byline{color:#d6a893}
+header.herofull .scale{color:#d6a893}
+header.herofull .scale i{box-shadow:0 0 0 1px rgba(255,241,230,.18)}
+@media (max-width:960px){
+  header.herofull{background:#240b07}
+  header.herofull .bg:after{display:block;background:linear-gradient(180deg,rgba(36,11,7,0) 55%,rgba(36,11,7,.85) 92%,#240b07 100%)}
+  header.herofull h1{font-size:clamp(32px,8.6vw,46px);letter-spacing:-.028em}
+}
+
+/* ---------- konteks & wilayah: berbicara ---------- */
+#konteks,#wilayah{background:#fbf0e9;color:#4d2f25}
+#konteks ::selection,#wilayah ::selection{background:#f6c9ad;color:#2b1510}
+#konteks h2,#konteks h3,#wilayah h2{color:#2b1510}
+#konteks .intro{color:#4d2f25}
+#konteks .jembatan{color:#2b1510}
+#konteks .kartu-berita,#konteks .resmi{border-top-color:#2b1510}
+#konteks .kb{border-bottom-color:#e5cbbd}
+#konteks .kb .tgl{color:#6e4535}
+#konteks .kb .tgl .media{color:#2b1510}
+#konteks .kb .tgl .sep{color:#b48d7d}
+#konteks .kb p{color:#2b1510}
+#konteks .kb p b{color:#a3401f}
+#konteks .resmi .angka{border-right-color:#e5cbbd}
+#konteks .resmi .angka span{color:#2b1510}
+#konteks .resmi .angka small{color:#6e4535}
+#konteks .berita .video + p{color:#6e4535 !important}
+#konteks .video{box-shadow:0 10px 28px rgba(43,21,16,.16)}
+#wilayah p{color:#4d2f25}
+#wilayah p.small,#wilayah .peta-mini p.small{color:#6e4535 !important}
+#wilayah .wil .stats2{border-top-color:#2b1510}
+#wilayah .wil .stats2 .angka{border-bottom-color:#e5cbbd}
+#wilayah .wil .stats2 .angka:nth-child(odd){border-right-color:#e5cbbd}
+#wilayah .angka b{color:#2b1510}
+#wilayah .angka span{color:#2b1510}
+#wilayah .angka small{color:#6e4535}
+#wilayah .peta-mini{background:#fffaf6;border-color:#ead3c6}
+#wilayah .legmini{color:#4d2f25}
+#petaMini > path{fill:#f5e6dc;stroke:#4d2f25}
+@media (max-width:960px){
+  #konteks .resmi .angka{border-bottom-color:#e5cbbd}
+}
+/* serah terima: kertas hangat melebur ke latar tenang sebelum cerita */
+#wilayah{background:linear-gradient(180deg,#fbf0e9 0,#fbf0e9 calc(100% - 220px),#f6f8f5 100%);padding-bottom:120px}
 </style>
 </head>
 <body>
@@ -799,6 +888,7 @@ html.ada-pembuka{overflow:hidden}
     <div class="herotext">
       <h1>Teduh yang tak sama: <em>taman mana di Surabaya</em> yang benar-benar menyejukkan?</h1>
       <p class="lead">Pagi 20 Oktober 2026, permukaan Kota Surabaya mencapai <b>60,6 °C</b>. Kami mengukur 37 taman seluas 1 hektare ke atas, dan teduhnya tidak sama: ada yang <b>5,68 °C lebih dingin</b> daripada sekitarnya, ada yang justru <b class="panas">ikut kepanasan</b>. Di sini kamu bisa melihat mana yang benar-benar meneduhkan, apa bedanya, dan mana yang terdekat darimu.</p>
+      <p class="hari-ini" id="hariIni" hidden></p>
       <div class="paths">
         <a class="btn primary" href="#cerita">Baca ceritanya</a>
         <a class="btn" href="#rapor">Cari taman sejuk dekatku</a>
@@ -857,7 +947,7 @@ html.ada-pembuka{overflow:hidden}
         <p class="small" style="color:#3d5553">Letak: 07°9′ sampai 07°21′ LS, 112°36′ sampai 112°54′ BT. Sumber: BPS Kota Surabaya (2024, 2025); RDTR Kota Surabaya 2018–2038.</p>
       </div>
       <div class="peta-mini"><svg id="petaMini" role="img" aria-label="Peta sebaran 37 objek taman di Kota Surabaya"></svg>
-        <p class="small" style="color:#46605f;margin:6px 4px 0">Titik: 37 objek taman ≥ 1 ha dari OpenStreetMap; ukuran titik sebanding dengan luasnya. Arahkan kursor atau ketuk titik untuk melihat nama.</p><div class="legmini" id="legMini"></div></div>
+        <p class="small" style="color:#46605f;margin:6px 4px 0"><b>Ketuk taman yang pernah kamu kunjungi untuk membuka rapornya.</b> Titik: 37 objek taman ≥ 1 ha dari OpenStreetMap; ukuran titik sebanding dengan luasnya.</p><div class="legmini" id="legMini"></div></div>
     </div>
   </div>
 </section>
@@ -947,21 +1037,21 @@ html.ada-pembuka{overflow:hidden}
       <p>Taman yang lebih hijau hampir selalu lebih sejuk daripada sekitarnya. Sebaliknya, makin banyak permukaan keras di dalam taman, makin kecil selisih suhunya.</p>
       <details class="stat"><summary>Lihat angka statistik</summary><p class="statistik">Korelasi pada 37 objek: NDVI dan SPCI Pearson r = 0,70, Spearman ρ = 0,73; NDBI dan SPCI r = −0,67, ρ = −0,72; semuanya signifikan (p &lt; 0,001; α = 0,05).</p></details>
       <svg class="chart" id="chNdvi" role="img" aria-label="Diagram tebar NDVI terhadap SPCI"></svg>
-      <p class="small">Klik titik untuk melihat tamannya di peta. Pohon bekerja seperti payung sekaligus penyiram halus: tajuknya menahan matahari, daunnya melepas uap air. Ini pola dari data, belum bukti sebab-akibat.</p>
+      <p class="small">Klik titik untuk melihat tamannya di peta. Bayangkan pohon sebagai payung sekaligus penyiram halus: tajuknya menahan matahari, daunnya melepas uap air. Gambaran payung ini akan kita pakai lagi. Ini pola dari data, belum bukti sebab-akibat.</p>
     </article>
 
 
     <article class="step" data-step="atas1">
       <div class="no">Bab 5 · Dilihat dari atas (1/2)</div>
       <h2>Taman Flora: rimbun dari ujung ke ujung</h2>
-      <p>Dari citra satelit, tajuk pohon menutupi hampir seluruh Taman Flora. Luasnya hanya 3,4 ha, tetapi selisih suhunya <b>5,68 °C</b>, tertinggi di antara 37 objek.</p>
+      <p>Dari citra satelit, tajuk pohon menutupi hampir seluruh Taman Flora: payungnya rapat dari ujung ke ujung. Luasnya hanya 3,4 ha, tetapi selisih suhunya <b>5,68 °C</b>, tertinggi di antara 37 objek.</p>
       <p class="small">Citra satelit: Esri World Imagery. Garis kuning adalah batas objek dari OpenStreetMap.</p>
     </article>
 
     <article class="step" data-step="atas2">
       <div class="no">Bab 5 · Dilihat dari atas (2/2)</div>
       <h2>Taman PUPR: luas, tetapi terbuka</h2>
-      <p>Taman PUPR hampir empat kali lebih luas (12,6 ha). Di citra tampak lebih banyak rumput, semak, dan tanah terbuka, dengan pohon yang jarang. Permukaannya justru <b>1,62 °C lebih panas</b> daripada sekitarnya.</p>
+      <p>Taman PUPR hampir empat kali lebih luas (12,6 ha). Di citra tampak lebih banyak rumput, semak, dan tanah terbuka, dengan pohon yang jarang. Tamannya besar, tetapi payungnya bolong. Permukaannya justru <b>1,62 °C lebih panas</b> daripada sekitarnya.</p>
       <p class="small">Perbedaan isi taman inilah yang ditangkap angka kehijauan (NDVI): 0,66 di Taman Flora, 0,38 di Taman PUPR.</p>
     </article>
     <article class="step" data-step="luas">
@@ -984,7 +1074,7 @@ html.ada-pembuka{overflow:hidden}
     <article class="step" data-step="arti">
       <div class="no">Bab 8 · Artinya</div>
       <h2>Yang paling berkaitan adalah isinya</h2>
-      <p><b>Kehijauan lebih berkaitan dengan pendinginan daripada luas.</b> Menambah pohon bertajuk dan mengurangi perkerasan lebih menjanjikan daripada sekadar memperluas lahan taman. Ini pola dari korelasi, belum bukti sebab-akibat.</p>
+      <p><b>Kehijauan lebih berkaitan dengan pendinginan daripada luas.</b> Merapatkan payung, yaitu menambah pohon bertajuk dan mengurangi perkerasan, tampak lebih menjanjikan daripada sekadar memperluas lahan taman. Ini pola dari korelasi, belum bukti sebab-akibat.</p>
       <figure class="viz" id="vizLuas">
         <svg viewBox="0 0 360 236" role="img" aria-label="Perbandingan Taman Flora seluas 3,4 hektare yang rimbun dan 5,68 derajat lebih dingin dengan Taman PUPR seluas 12,6 hektare yang jarang pohon dan 1,62 derajat lebih panas"></svg>
         <figcaption>Bentuk dan ukuran mengikuti batas OSM dengan skala yang sama. Kerapatan pohon ilustratif, mengikuti angka kehijauan (NDVI). <button type="button" class="tautan ulang-viz">Putar ulang</button></figcaption>
@@ -999,7 +1089,7 @@ html.ada-pembuka{overflow:hidden}
   </div>
   <div class="mapcol">
     <div id="map" role="region" aria-label="Peta cerita"></div>
-    <div class="counter" id="counter">Pembuka</div>
+    <div class="counter" id="counter">Bab 1 · Kota yang panas · 1/14</div>
     <div class="note">Suhu permukaan pagi (±09.30 WIB), Landsat 8, 20 Okt 2026, bukan suhu udara</div>
     <div class="legend" id="legend"></div>
   </div>
@@ -1309,7 +1399,7 @@ const AWAM = {"Sangat Tinggi":"Sangat sejuk","Tinggi":"Sejuk","Sedang":"Agak sej
 const labelKelas = k => AWAM[k];
 const WARNA = {"Sangat Tinggi":"#0f5866","Tinggi":"#2b8e8b","Sedang":"#6fc0b4","Rendah":"#b9e2d9","Negatif":"#bf5236"};
 const KET = {"Sangat Tinggi":"≥ 4,5 °C","Tinggi":"3 sampai 4,5 °C","Sedang":"1,5 sampai 3 °C","Rendah":"0 sampai 1,5 °C","Negatif":"lebih panas (< 0)"};
-const WALI = {"Sangat Tinggi":"Pertahankan kerimbunannya. Taman ini contoh yang baik.","Tinggi":"Sudah sejuk. Rawat pohon yang ada dan isi bagian yang masih terbuka.","Sedang":"Cukup sejuk. Tambahan pohon bertajuk lebar akan membuatnya lebih teduh.","Rendah":"Hampir sama dengan sekitarnya. Perlu lebih banyak pohon dan lebih sedikit perkerasan.","Negatif":"Lebih panas dari sekitarnya. Cek dulu isinya: tanah terbuka, perkerasan, atau lingkungan sekitar yang memang sudah sejuk."};
+const WALI = {"Sangat Tinggi":"Payungnya sudah rapat. Pertahankan kerimbunannya; taman ini contoh yang baik.","Tinggi":"Sudah sejuk. Rawat pohon yang ada, lalu tambal bolong payungnya dengan menanam di bagian yang masih terbuka.","Sedang":"Cukup sejuk, tetapi payungnya belum rapat. Tambahan pohon bertajuk lebar bisa membuatnya lebih teduh.","Rendah":"Hampir sama dengan sekitarnya; payungnya masih tipis. Perlu lebih banyak pohon dan lebih sedikit perkerasan.","Negatif":"Lebih panas dari sekitarnya. Cek dulu isinya: payung yang bolong (tanah terbuka, perkerasan), atau lingkungan sekitar yang memang sudah sejuk."};
 const fmt = (v,d=2) => v==null ? "–" : v.toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d});
 const STYLE = "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json";
 document.getElementById("heroImg").src = D.lst.url;
@@ -1410,7 +1500,7 @@ function applyStep(name, quiet){
   hlIds = c.hl||[]; hlIds.forEach(id => smap.setFeatureState({source:"taman",id},{sel:true}));
   if(c.fill==="satline") legend.innerHTML = `<div class="lh">Citra satelit</div><div class="row"><span class="sw" style="background:none;border:3px solid #ffd23f"></span>batas objek (OSM)</div>`; else if(c.legend) c.legend(); else if(name==="kota") (baseLayer==="lst"?legendLst:legendNdvi)(); else legend.innerHTML = `<div class="lh">Objek taman</div><div class="row"><span class="sw" style="background:#0f5866;opacity:.5"></span>37 objek ≥ 1 ha</div>` + (c.zona?`<div class="row"><span class="sw" style="background:#f2b84b"></span>zona pembanding 500 m</div>`:"");
 }
-smap.on("load", () => { addLayers(smap,{story:true}); storyReady = true; applyStep(pendingStep||"pembuka", !pendingStep);
+smap.on("load", () => { addLayers(smap,{story:true}); storyReady = true; applyStep(pendingStep||"kota", !pendingStep);
   smap.on("mousemove","taman-fill",e => { smap.getCanvas().style.cursor="pointer"; showTip(tipHtml(byId[e.features[0].properties.id]), e.originalEvent.clientX, e.originalEvent.clientY); });
   smap.on("mouseleave","taman-fill",() => { smap.getCanvas().style.cursor=""; hideTip(); });
 });
@@ -1896,6 +1986,18 @@ const CUACA = {};
     document.getElementById("cSaran").innerHTML = saran + ' <small class="waktu-cuaca">Diperbarui ' + new Date().toLocaleTimeString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit"}).replace(":",".") + " WIB.</small>";
     CUACA.saranRindang = terik ? `Panas sekali ${besok?"besok":"hari ini"}! Cari taman kelas <b>Tinggi</b> ke atas, ya. Kelas minimal di pencarian rute sudah aku naikkan.` : `Cuaca ${besok?"besok":"hari ini"} lumayan bersahabat. Taman mana saja yang lebih sejuk boleh dicoba!`;
     CUACA.mood = terik ? "panas" : "senang";
+    // baris "hari ini" di hero: suhu UDARA terasa, bukan suhu permukaan kajian
+    { const hi = document.getElementById("hariIni");
+      if(hi){
+        const hariTxt = besok ? "Besok" : "Hari ini", angkaAt = fmt(maxAt,0) + " °C";
+        const tautan = ' <a href="#cuaca">Lihat saran waktu ke taman</a>';
+        const catatan = ' <small>Prakiraan Open-Meteo untuk suhu udara terasa, bukan suhu permukaan yang diukur dalam kajian ini.</small>';
+        hi.innerHTML = maxAt >= 32
+          ? `${hariTxt}, suhu udara terasa di Surabaya diprakirakan sampai <b>${angkaAt}</b>. Taman mana yang paling meneduhkan?` + tautan + catatan
+          : `${hariTxt}, suhu udara terasa di Surabaya diprakirakan paling tinggi <b>${angkaAt}</b>, relatif bersahabat untuk ke taman`
+            + (maxUv >= 8 ? `, tetapi sinar UV-nya ${katUv(maxUv)}, jadi tetap cari yang rindang.` : ".") + tautan + catatan;
+        hi.hidden = false;
+      } }
     // grafik per jam
     const svg = document.getElementById("chJam"), W = 420, H = 206, m = {l:30,r:8,t:20,b:44}; svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
     const n = rows.length, bw = (W-m.l-m.r)/n, ymin = Math.min(24, Math.floor(Math.min(...rows.map(r=>r.at))-1)), ymax = Math.max(40, Math.ceil(maxAt+1));
@@ -1986,9 +2088,44 @@ new IntersectionObserver(en => en.forEach(e => { if(e.isIntersecting && CUACA.sa
   svg.setAttribute("viewBox", `0 0 ${W} ${H.toFixed(0)}`);
   const X = x => (x-x0)*cs*sk, Y = y => (y1-y)*sk;
   polys.forEach(p => el("path",{d:p.map(r => r.map((c,i)=>(i?"L":"M")+X(c[0]).toFixed(1)+","+Y(c[1]).toFixed(1)).join("")+"Z").join(""), fill:"#eef4f1", stroke:"#14292c","stroke-width":1.2},svg));
+  const TIP = '<br><i style="opacity:.8">Ketuk untuk membuka rapornya</i>', hits = [];
+  let sorotT = null, sorotC = null;
+  const bukaRapor = (p, c) => { hideTip();
+    if(sorotC){ sorotC.setAttribute("stroke","#fff"); sorotC.setAttribute("stroke-width",1.5); clearTimeout(sorotT); }
+    sorotC = c; c.setAttribute("stroke","#14292c"); c.setAttribute("stroke-width",3);
+    sorotT = setTimeout(() => { c.setAttribute("stroke","#fff"); c.setAttribute("stroke-width",1.5); sorotC = null; }, 1800);
+    document.getElementById("rapor").scrollIntoView({behavior:"smooth"}); initExplorer(); setTimeout(() => select(p.id, true), 700); };
+  const pasang = (node, p, c) => {
+    node.addEventListener("mousemove", ev => showTip(tipHtml(p) + TIP, ev.clientX, ev.clientY));
+    node.addEventListener("mouseleave", hideTip);
+    node.addEventListener("click", ev => { ev.stopPropagation(); bukaRapor(p, c); }); };
   [...F].sort((a,b)=>b.luas-a.luas).forEach(p => { const r = Math.max(4, Math.min(16, 3 + Math.sqrt(p.luas)*1.6));
-    const c = el("circle",{cx:X(p.x),cy:Y(p.y),r,fill:WARNA[p.kelas],stroke:"#fff","stroke-width":1.5,opacity:.95},svg); hover(c,p); });
-  const n = el("text",{x:W-10,y:18,"text-anchor":"end","font-size":12,fill:"#46605f"},svg); n.textContent = "Selat Madura ↑";
+    const gp = el("g",{},svg);
+    const h = el("circle",{cx:X(p.x),cy:Y(p.y),r,fill:"none","pointer-events":"all",class:"mini-hit","aria-hidden":"true"},gp); h._r = r; hits.push(h);
+    const c = el("circle",{cx:X(p.x),cy:Y(p.y),r,fill:WARNA[p.kelas],stroke:"#fff","stroke-width":1.5,opacity:.95,class:"mini-dot"},gp);
+    c._p = p; c.style.cursor = "pointer"; h.style.cursor = "pointer";
+    c.setAttribute("tabindex","-1"); c.setAttribute("role","button");
+    c.setAttribute("aria-label", p.nama + ", SPCI " + fmt(p.spci) + " derajat. Buka rapornya");
+    pasang(c, p, c); pasang(h, p, c);
+    c.addEventListener("focus", () => { const b = c.getBoundingClientRect(); showTip(tipHtml(p) + '<br><i style="opacity:.8">Enter untuk membuka rapornya</i>', b.left + b.width/2, b.top); });
+    c.addEventListener("blur", hideTip);
+    c.addEventListener("keydown", ev => { if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); ev.stopPropagation(); bukaRapor(p, c); } }); });
+  /* area sentuh minimal 24 px (>= 22 px) di layar, berapa pun skala SVG */
+  const ukurHit = () => { const w = svg.getBoundingClientRect().width; if(!w) return; const rMin = 12 * W / w;
+    hits.forEach(h => h.setAttribute("r", Math.max(h._r, rMin).toFixed(1))); };
+  ukurHit(); addEventListener("resize", ukurHit);
+  if(window.ResizeObserver) new ResizeObserver(ukurHit).observe(svg);
+  const n = el("text",{x:W-10,y:18,"text-anchor":"end","font-size":12,fill:"#46605f","pointer-events":"none"},svg); n.textContent = "Selat Madura ↑";
+  /* navigasi panah bawaan grafik (kunciGrafik) tetap jalan; Enter pada SVG membuka rapor, bukan peta cerita */
+  svg.setAttribute("role","group");
+  let iMini = -1; const tanda = () => [...svg.querySelectorAll("[role=button]")].filter(x => x._p);
+  svg.addEventListener("keydown", ev => { const m = tanda(); if(!m.length) return;
+    if(["ArrowRight","ArrowDown"].includes(ev.key)) iMini = (iMini+1) % m.length;
+    else if(["ArrowLeft","ArrowUp"].includes(ev.key)) iMini = (iMini-1+m.length) % m.length;
+    else if((ev.key==="Enter"||ev.key===" ") && ev.target === svg && iMini >= 0){ ev.preventDefault(); ev.stopImmediatePropagation(); bukaRapor(m[iMini]._p, m[iMini]); return; }
+    else return;
+    setTimeout(() => { tip.innerHTML = tip.innerHTML.replace("Enter untuk melihat di peta", "Enter untuk membuka rapornya"); }, 0); }, true);
+  setTimeout(() => svg.setAttribute("aria-label", "Peta sebaran 37 objek taman di Kota Surabaya. Pilih titik taman untuk membuka rapornya; tekan panah untuk berpindah antar-taman."), 0);
 })();
 
 document.getElementById("legMini").innerHTML = KELAS.map(k => `<span><i style="background:${WARNA[k]}"></i>${AWAM[k]}</span>`).join("");
