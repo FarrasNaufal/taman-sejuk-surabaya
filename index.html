@@ -314,7 +314,7 @@ footer{padding:88px 0 96px;background:#eef3f0;color:var(--ink2);font-size:14px;b
 .kutip .data{font-size:13.5px;background:#eef4f1;border-radius:10px;padding:10px 12px}
 .kutip .data b{color:var(--accent)}
 /* kesimpulan */
-.jawab{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.jawab{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .jawab .card .no{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
 .aktor{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
 .aktor .card h3{font-size:16px}
@@ -612,6 +612,8 @@ details{max-width:100%;overflow-x:auto}
 .buka-penuh{display:none;position:fixed;right:12px;top:12px;z-index:60;background:#0f5866;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(20,41,44,.25)}
 .buka-penuh:hover{background:#0b4651}
 html.di-sematan .buka-penuh{display:inline-flex;gap:6px;align-items:center}
+.unduh-laporan{margin:0 0 22px}
+.kaki .kaki-data a{color:var(--ink);font-weight:600;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -622,7 +624,7 @@ html.di-sematan .buka-penuh{display:inline-flex;gap:6px;align-items:center}
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 
 <header class="herofull">
-  <div class="bg"><img id="heroImg" alt="Peta suhu permukaan Kota Surabaya 20 Oktober 2026: kawasan terbangun tampak merah, pesisir timur dan badan air tampak biru."></div>
+  <div class="bg"><img id="heroImg" alt="Peta suhu permukaan Kota Surabaya 20 Oktober 2026: kawasan terbangun tampak merah, pesisir utara dan timur serta badan air tampak biru."></div>
   <div class="wrap">
     <div class="herotext">
       <h1>Teduh yang tak sama: <em>taman mana di Surabaya</em> yang benar-benar menyejukkan?</h1>
@@ -719,7 +721,7 @@ html.di-sematan .buka-penuh{display:inline-flex;gap:6px;align-items:center}
     <article class="step" data-step="kota">
       <div class="no">Bab 1 · Kota yang panas</div>
       <h2>Surabaya didominasi permukaan panas</h2>
-      <p>Pada hari yang sama, suhu permukaan di Surabaya berkisar dari 29,8 °C sampai 60,6 °C. Warna jingga dan merah menutupi sebagian besar kota. Biru hanya muncul di pesisir timur, tambak, dan badan air.</p>
+      <p>Pada hari yang sama, suhu permukaan di Surabaya berkisar dari 29,8 °C sampai 60,6 °C. Warna jingga dan merah menutupi sebagian besar kota. Biru hanya muncul di pesisir utara dan timur, tambak, dan badan air.</p>
       <div class="toggle" role="group" aria-label="Pilih lapisan peta">
         <button type="button" data-layer="lst" aria-pressed="true">Suhu permukaan</button>
         <button type="button" data-layer="ndvi" aria-pressed="false">Kehijauan (NDVI)</button>
@@ -732,7 +734,6 @@ html.di-sematan .buka-penuh{display:inline-flex;gap:6px;align-items:center}
       <h2>Dua hal yang ingin kami ketahui</h2>
       <p><b>1.</b> Seberapa beragam pendinginan permukaan 37 taman di Surabaya dibandingkan lingkungan terbangun di sekitarnya?</p>
       <p><b>2.</b> Apakah luas taman, kehijauannya (NDVI), dan banyaknya permukaan terbangun (NDBI) berkaitan dengan besar pendinginan itu?</p>
-      <p class="small">Sebagai eksplorasi tambahan, kami juga melihat bagaimana suhu permukaan berubah ketika menjauh dari tepi taman.</p>
     </article>
 
     <article class="step" data-step="objek">
@@ -744,7 +745,7 @@ html.di-sematan .buka-penuh{display:inline-flex;gap:6px;align-items:center}
 
     <article class="step" data-step="zona">
       <div class="no">Bab 3 · Cara mengukur (2/3)</div>
-      <h2>Bandingkan dengan cincin 500 meter</h2>
+      <h2>Bandingkan dengan zona 500 meter</h2>
       <p>Di sekeliling setiap taman dibuat zona selebar 500 meter. Suhu rata-rata di zona itu dibandingkan dengan suhu rata-rata di dalam taman.</p>
       <div class="formula">SPCI = suhu zona sekitar − suhu taman</div>
       <p><b>SPCI</b> (<i>Surface Park Cooling Intensity</i>) positif berarti taman lebih dingin daripada sekitarnya. Nilai negatif berarti taman justru lebih panas.</p>
@@ -761,7 +762,7 @@ html.di-sematan .buka-penuh{display:inline-flex;gap:6px;align-items:center}
       <div class="no">Bab 4 · Hasil</div>
       <h2>32 dari 37 lebih sejuk, tetapi tidak sama sejuknya</h2>
       <p>Rata-rata, permukaan di dalam taman <b>1,65 °C</b> lebih dingin daripada sekitarnya. Rentangnya lebar: dari 5,68 °C (Taman Flora) sampai −2,95 °C (Objek T-06).</p>
-      <p class="small">Objek yang tidak bernama di OpenStreetMap kami beri kode T-01 sampai T-09.</p>
+      <p class="small">Objek yang tidak bernama di OpenStreetMap kami beri kode T-01 sampai T-10.</p>
       <svg class="chart" id="chBar" role="img" aria-label="Grafik batang SPCI 37 objek taman, diurutkan dari tertinggi"></svg>
       <p class="small"><b>Klik batang mana saja</b> untuk terbang ke taman itu di peta. Kelas mengikuti selang 1,5 °C.</p>
     </article>
@@ -770,7 +771,7 @@ html.di-sematan .buka-penuh{display:inline-flex;gap:6px;align-items:center}
       <div class="no">Bab 5 · Penentunya</div>
       <h2>Makin hijau, makin sejuk</h2>
       <p>Taman yang lebih hijau hampir selalu lebih sejuk daripada sekitarnya. Sebaliknya, makin banyak permukaan keras di dalam taman, makin kecil selisih suhunya.</p>
-      <p class="statistik">Korelasi NDVI dan SPCI Pearson 0,70 (Spearman 0,73); NDBI dan SPCI Pearson −0,67; keduanya signifikan pada α = 0,05.</p>
+      <p class="statistik">Korelasi pada 37 objek: NDVI dan SPCI Pearson r = 0,70, Spearman ρ = 0,73; NDBI dan SPCI r = −0,67, ρ = −0,72; semuanya signifikan (p &lt; 0,001; α = 0,05).</p>
       <svg class="chart" id="chNdvi" role="img" aria-label="Diagram tebar NDVI terhadap SPCI"></svg>
       <p class="small">Klik titik untuk melihat tamannya di peta. Pohon bekerja seperti payung sekaligus penyiram halus: tajuknya menahan matahari, daunnya melepas uap air. Ini pola dari data, belum bukti sebab-akibat.</p>
     </article>
@@ -793,7 +794,7 @@ html.di-sematan .buka-penuh{display:inline-flex;gap:6px;align-items:center}
       <div class="no">Bab 6 · Yang tidak menentukan</div>
       <h2>Luas taman tidak menjamin</h2>
       <p>Taman yang lebih luas ternyata tidak otomatis lebih sejuk.</p>
-      <p class="statistik">Korelasi luas dan SPCI Pearson −0,07 (Spearman 0,24); keduanya tidak signifikan.</p>
+      <p class="statistik">Korelasi luas dan SPCI pada 37 objek: Pearson r = −0,07 (p = 0,669), Spearman ρ = 0,24 (p = 0,162); keduanya tidak signifikan pada α = 0,05.</p>
       <svg class="chart" id="chLuas" role="img" aria-label="Diagram tebar luas taman terhadap SPCI"></svg>
       <p>Kenjeran Park seluas 80,2 ha hanya 0,24 °C lebih dingin. Taman PUPR seluas 12,6 ha justru 1,62 °C lebih panas. Taman Flora yang hanya 3,4 ha mencatat selisih tertinggi.</p>
     </article>
@@ -804,14 +805,6 @@ html.di-sematan .buka-penuh{display:inline-flex;gap:6px;align-items:center}
       <p>Lima objek bernilai negatif: Objek T-06, Taman Remaja Surabaya, Taman Incenerator, Taman PUPR, dan Objek T-03.</p>
       <p>Penyebabnya bisa berbeda. Taman Remaja Surabaya memang panas (50,7 °C di dalam). Objek T-06 dan Taman Incenerator justru dikelilingi lingkungan yang sudah relatif dingin (42,1 °C dan 43,9 °C), sehingga taman tampak lebih panas meski suhunya sendiri tidak ekstrem.</p>
       <p class="small">Karena itu SPCI perlu dibaca bersama suhu taman dan suhu sekitarnya, bukan sebagai rapor tunggal.</p>
-    </article>
-
-    <article class="step" data-step="jarak">
-      <div class="no">Eksplorasi tambahan</div>
-      <h2>Makin jauh dari tepi taman, makin panas permukaannya</h2>
-      <p>Kami membagi sekitar taman menjadi 20 cincin selebar 30 meter sampai 600 meter, lalu menghitung suhu permukaan rata-rata tiap cincin. Di Taman Flora, suhunya naik dari 44,5 °C di cincin pertama menjadi sekitar 49,5 °C pada jarak 180 meter, lalu mendatar.</p>
-      <svg class="chart" id="chRing" role="img" aria-label="Grafik suhu permukaan menurut jarak dari tepi Taman Flora"></svg>
-      <p class="small">Bagian ini tidak dibahas di laporan dan tidak kami pakai untuk menetapkan jarak jangkauan sejuk. Kurva yang dipaskan secara matematis juga terlihat rapi pada objek yang justru lebih panas daripada sekitarnya, sehingga angka "titik balik" tidak dapat dipertanggungjawabkan.</p>
     </article>
 
     <article class="step" data-step="arti">
@@ -827,7 +820,6 @@ html.di-sematan .buka-penuh{display:inline-flex;gap:6px;align-items:center}
         <svg viewBox="0 0 360 252" role="img" aria-label="Mangrove Information Center 36,4 derajat di dalam dan 38,1 derajat di sekitar, selisih 1,79 derajat; Taman Flora 43,7 derajat di dalam dan 49,4 derajat di sekitar, selisih 5,68 derajat"></svg>
         <figcaption>Mangrove adalah taman yang paling dingin, tetapi selisihnya kecil karena tambak dan sungai di sekitarnya juga dingin, seperti gelas air dingin di dalam kulkas. Suhu permukaan, citra 20 Oktober 2026. <button type="button" class="tautan ulang-viz">Putar ulang</button></figcaption>
       </figure>
-      <p><b>Sejuknya paling terasa di dekat taman.</b> Pada taman yang sejuk, suhu permukaan paling rendah di cincin terdekat dan naik ketika menjauh. Kawasan padat yang jauh dari taman perlu ruang hijau sendiri.</p>
     </article>
 
   </div>
@@ -953,8 +945,7 @@ html.di-sematan .buka-penuh{display:inline-flex;gap:6px;align-items:center}
     <h2>Jawaban atas dua pertanyaan</h2>
     <div class="jawab">
       <div class="card"><div class="no">Pertanyaan 1</div><h3>Seberapa besar pendinginannya?</h3><p>32 dari 37 objek taman lebih dingin daripada lingkungan 500 meter di sekitarnya, rata-rata <b>1,65 °C</b>, dengan rentang −2,95 °C sampai 5,68 °C pada citra 20 Oktober 2026.</p></div>
-      <div class="card"><div class="no">Pertanyaan 2</div><h3>Ciri apa yang berkaitan?</h3><p>Makin hijau, makin sejuk; makin banyak permukaan keras, makin lemah pendinginannya. Luas taman tidak berkaitan nyata.</p><p class="statistik">NDVI: Pearson 0,70, Spearman 0,73. NDBI: Pearson −0,67, Spearman −0,72.</p></div>
-      <div class="card"><div class="no">Eksplorasi tambahan</div><h3>Bagaimana di sekitarnya?</h3><p>Pada taman yang sejuk, suhu permukaan paling rendah di dekat tepi dan naik ketika menjauh. Pola ini belum cukup kuat untuk menetapkan jarak jangkauan sejuk.</p></div>
+      <div class="card"><div class="no">Pertanyaan 2</div><h3>Ciri apa yang berkaitan?</h3><p>Makin hijau, makin sejuk; makin banyak permukaan keras, makin lemah pendinginannya. Luas taman tidak berkaitan nyata.</p><p class="statistik">NDVI: r = 0,70, ρ = 0,73. NDBI: r = −0,67, ρ = −0,72 (p &lt; 0,001). Luas: r = −0,07, ρ = 0,24 (tidak signifikan).</p></div>
     </div>
     <h3 style="margin:30px 0 4px;font-size:20px">Dua pilihan untuk RTH Surabaya</h3>
     <div class="aktor dua">
@@ -1013,20 +1004,21 @@ html.di-sematan .buka-penuh{display:inline-flex;gap:6px;align-items:center}
         <div class="bx">Karakteristik taman<small>luas, NDVI, NDBI, LST</small></div>
         <div class="bx">Intensitas pendinginan<small>SPCI = LST zona − LST taman</small></div>
         <div class="bx">Hubungan karakteristik dan SPCI<small>korelasi Pearson dan Spearman</small></div>
-        <div class="bx">Eksplorasi: suhu per cincin 30 m<small>deskriptif, tidak dibahas di laporan</small></div></div>
+</div>
       <div class="kol"><h3>4. Keluaran</h3>
         <div class="bx">Kelas SPCI 37 objek</div>
         <div class="bx">Faktor yang berkaitan dengan pendinginan</div>
         <div class="bx">Penelusuran media dan warga</div>
         <div class="bx">Kesimpulan dan rekomendasi</div></div>
     </div>
-    <div class="alur-bawah">Mengikuti kerangka Agathangelidis dkk. (2025) untuk SPCI; eksplorasi cincin jarak merujuk Zhang dkk. (2024).</div>
+    <div class="alur-bawah">Mengikuti kerangka Agathangelidis dkk. (2025) untuk SPCI.</div>
   </div>
 </section>
 
 <section class="block" id="metode">
   <div class="wrap">
     <h2>Metode dan data</h2>
+    <p class="unduh-laporan"><a class="btn" href="https://drive.google.com/drive/folders/1F2I280sXE53AF7l6RLZ7BmV6LXAw1rCM" target="_blank" rel="noopener">Buka laporan, data, dan notebook (Google Drive) ↗</a></p>
     <details open><summary>Daftar istilah</summary>
       <table>
         <tr><th>Istilah</th><th>Artinya</th></tr>
@@ -1045,7 +1037,6 @@ html.di-sematan .buka-penuh{display:inline-flex;gap:6px;align-items:center}
         <tr><td>3. Indeks</td><td>NDVI = (B5 − B4)/(B5 + B4); NDBI = (B6 − B5)/(B6 + B5)</td><td>Google Earth Engine</td></tr>
         <tr><td>4. SPCI</td><td>Buffer 500 m dikurangi poligon taman; SPCI = LST zona − LST taman (Agathangelidis dkk., 2025)</td><td>QGIS Zonal Statistics</td></tr>
         <tr><td>5. Hubungan</td><td>Korelasi Pearson dan Spearman luas, NDVI, NDBI terhadap SPCI (α = 0,05)</td><td>Pengolah tabel</td></tr>
-        <tr><td>6. Eksplorasi</td><td>20 cincin 30 m sampai 600 m; suhu permukaan rata-rata tiap cincin, disajikan secara deskriptif. Tidak dibahas di laporan.</td><td>QGIS, Python</td></tr>
       </table>
     </details>
     <details><summary>Tabel lengkap 37 objek</summary><div id="tbl"></div></details>
@@ -1054,10 +1045,11 @@ html.di-sematan .buka-penuh{display:inline-flex;gap:6px;align-items:center}
       <p class="small">Kolom: id OSM, nama, luas (ha), LST taman dan zona (°C), SPCI (°C), kelas, NDVI, NDBI.</p>
     </details>
     <details><summary>Rujukan</summary>
-      <p>Agathangelidis, I., Blougouras, G., Cartalis, C., &amp; Polydoros, A. (2025). Global climatology of the daytime surface cooling of urban parks using satellite observations. <i>Geophysical Research Letters, 52</i>, e2024GL112887. https://doi.org/10.1029/2024GL112887</p>
-      <p>Zhang, Zhang, &amp; Qi. (2024). A study of size threshold for cooling effect in urban parks and their cooling accessibility and equity. <i>Scientific Reports, 14</i>, 16176. https://doi.org/10.1038/s41598-024-67277-2</p>
+      <p>Agathangelidis, I., Blougouras, G., Cartalis, C., Polydoros, A., Tzanis, C. G., &amp; Philippopoulos, K. (2025). Global climatology of the daytime surface cooling of urban parks using satellite observations. <i>Geophysical Research Letters, 52</i>, e2024GL112887. https://doi.org/10.1029/2024GL112887</p>
       <p>Prayuda, S. S., &amp; Kusuma, M. N. (2024). Analysis of land cover changes to increase land surface temperature in Surabaya using Landsat satellite. <i>Jurnal Meteorologi dan Geofisika, 24</i>(2), 95–104. https://doi.org/10.31172/jmg.v24i2.968</p>
+      <p>Mawardi, Y. I., &amp; Hidayati, I. (2025). Pengaruh kerapatan vegetasi terhadap fenomena urban heat island di Kota Surabaya. <i>Plano Madani: Jurnal Perencanaan Wilayah dan Kota, 14</i>(2), 263–271. https://doi.org/10.24252/jpm.v14i2.51082</p>
       <p>Undang-Undang Republik Indonesia Nomor 26 Tahun 2007 tentang Penataan Ruang.</p>
+      <p>Peraturan Menteri Agraria dan Tata Ruang/Kepala Badan Pertanahan Nasional Nomor 14 Tahun 2022 tentang Penyediaan dan Pemanfaatan Ruang Terbuka Hijau.</p>
       <p>Badan Pusat Statistik Kota Surabaya (2024, 2025). Data kependudukan Kota Surabaya.</p>
       <p>Pemerintah Kota Surabaya. Rencana Detail Tata Ruang dan Peraturan Zonasi Kota Surabaya 2018–2038.</p>
       <p>Berita: databoks (19 Okt 2026), JawaPos (10 Okt 2026), detikJatim (4 Nov 2025), Antara Jatim (22 Nov 2023), Suara Surabaya (3 Feb 2023), Antara (10 Des 2020), Terminal Mojok (21 Sep 2021). Tautan ada di bagian masing-masing.</p>
@@ -1090,6 +1082,7 @@ html.di-sematan .buka-penuh{display:inline-flex;gap:6px;align-items:center}
       <p>Dr. Eng. Ir. Maya Safira, S.T., M.T.</p>
       <h3>Sumber data</h3>
       <p class="kaki-data">Landsat 8 (USGS/NASA) via Google Earth Engine; © kontributor OpenStreetMap; batas FAO GAUL 2025. Peta dasar © CARTO, © OpenStreetMap.</p>
+      <p class="kaki-data"><a href="https://drive.google.com/drive/folders/1F2I280sXE53AF7l6RLZ7BmV6LXAw1rCM" target="_blank" rel="noopener">Laporan, data, dan notebook ↗</a></p>
     </div>
   </div>
 </footer>
@@ -1205,7 +1198,6 @@ const CH = {
   hijau:     {lbl:["way/119354933","way/611248023"], hl:["way/119354933","way/611248023"], cam:{center:[112.725,-7.28],zoom:11}, ndvi:.85, lst:0, zona:0, fill:"kelas", ring:0, legend:legendKelas},
   luas:      {fit:true, lbl:["way/70220613","way/611248023","way/119354933"], cam:{center:[112.765,-7.255],zoom:11.6}, lst:0, zona:0, fill:"kelas", ring:0, legend:legendKelas, hl:["way/70220613","way/611248023","way/119354933"]},
   negatif:   {fit:true, lbl:["way/685120368","way/448087886","way/737796221","way/611248023","way/456712661"], hl:["way/685120368","way/448087886","way/737796221","way/611248023","way/456712661"], cam:{center:[112.72,-7.28],zoom:11}, lst:.35, zona:0, fill:"neg", ring:0, legend:legendKelas},
-  jarak:     {cam:{center:[FLORA.x,FLORA.y],zoom:14.3}, lst:0, zona:0, fill:"flora", ring:.85, legend:legendRing},
   arti:      {cam:{center:[112.783,-7.297],zoom:13.2}, lst:0, zona:0, fill:"satline", ring:0, sat:1, legend:null, hl:["way/119354933","way/611248023"]}
 };
 let hlIds = [];
@@ -1351,7 +1343,7 @@ function ringChart(svg, id, small){
 barChart();
 scatter("chNdvi","ndvi",{xmin:.1,xmax:.75,xlabel:"angka kehijauan taman (NDVI)",ticks:[[.2,"0,2"],[.4,"0,4"],[.6,"0,6"]],fit:true,labels:[["way/119354933",-6,-8,"end"],["way/611248023",7,4]]});
 scatter("chLuas","luas",{log:true,xmin:0,xmax:2,xlabel:"luas taman (ha, skala log)",ticks:[[0,"1"],[1,"10"],[2,"100"]],labels:[["way/70220613",-7,-8,"end"],["way/611248023",7,4],["way/119354933",7,4]]});
-ringChart(document.getElementById("chRing"),"way/119354933");
+
 
 /* ---------- explorer ---------- */
 let emap = null;
@@ -1418,11 +1410,7 @@ function select(id, fly){
     ${p.citra?`<div class="caveat">Catatan citra udara: objek ini tampak berupa ${p.citra}. Kategorinya mengikuti penanda OpenStreetMap.</div>`:""}
     ${/^Objek T-/.test(p.nama) ? `<div class="caveat">Objek ini tidak bernama di OpenStreetMap, jadi tim memberinya kode.</div>`:""}
     ${p.luas < 1.5 ? `<div class="caveat">Objek ini kecil bagi sensor panas 100 m, sehingga suhunya bisa tercampur dengan sekitarnya.</div>`:""}
-    <h3 style="margin:16px 0 4px;font-size:14px">Suhu menurut jarak dari tepi</h3>
-    <svg class="chart" id="chDrawer" role="img" aria-label="Grafik suhu menurut jarak untuk ${p.nama}"></svg>
-    <p class="small">Eksplorasi tambahan: suhu permukaan rata-rata tiap cincin 30 m dari tepi objek, citra 20 Oktober 2026.</p>
     <p class="share"><a href="https://www.google.com/maps/dir/?api=1&destination=${p.y},${p.x}" target="_blank" rel="noopener">Lihat rute dan lalu lintas di Google Maps</a> · <a href="#taman=${encodeURIComponent(id)}" id="copyLink">Salin tautan rapor ini</a></p>`;
-  ringChart(document.getElementById("chDrawer"), id, true);
   if(window.RINDANG) RINDANG.onSelect(p);
   document.getElementById("copyLink").onclick = e => { e.preventDefault(); navigator.clipboard?.writeText(location.href.split("#")[0]+"#taman="+encodeURIComponent(id)); e.target.textContent = "Tautan disalin"; };
   renderList();
@@ -1469,7 +1457,6 @@ const RINDANG = (() => {
     atas2:{m:"bingung",t:"Taman PUPR jauh lebih luas, tapi pohonnya jarang. Hasilnya malah <b>lebih panas</b>.",to:()=>peta("way/611248023")},
     luas:{m:"bingung",t:"Kenjeran Park <b>80 hektare</b>, tapi cuma 0,24 °C. Luas ternyata tidak menjamin!",to:()=>peta("way/70220613")},
     negatif:{m:"kaget",t:"Lima objek ini malah <b>lebih panas</b> daripada sekitarnya!",to:()=>peta("way/448087886")},
-    jarak:{m:"senang",t:"Lihat: suhu permukaan paling rendah di dekat tepi Taman Flora, lalu naik dan mendatar.",to:"#chRing"},
     arti:{m:"senang",t:"Lihat: taman kecil yang rimbun mengalahkan taman luas yang gersang.",to:"#vizLuas"},
     juara:{m:"senang",t:"Ini para juara dan kejutannya. Klik kartunya!",to:".jcard"},
     rapor:{m:"senang",t:"Mau ngadem? Klik <b>Pakai lokasiku</b>, nanti aku carikan taman sejuk terdekat lewat jalan kaki.",to:"#gpsBtn"},
@@ -1518,7 +1505,7 @@ const RINDANG = (() => {
   const api = {
     step(name){ const c = SAY[name]; if(c) say(name + (name==="tebak" && window.KUIS_TERJAWAB ? "#ok" : ""), c.m, c.t, c.to); },
     onSelect(p){ const m = p.kelas==="Negatif" ? "kaget" : (p.spci>=3 ? "senang" : (p.spci<1.5 ? "bingung" : "senang"));
-      say("sel"+p.id, m, `Ini rapor <b>${p.nama}</b>. Grafik di bawahnya menunjukkan suhu menurut jarak dari tepi taman.`, null); },
+      say("sel"+p.id, m, `Ini rapor <b>${p.nama}</b>: suhu di dalam dan di sekitarnya, kehijauan, dan kelasnya.`, null); },
     custom(key, mood, html, to){ say(key, mood, html, to); }
   };
   say("hero", SAY.hero.m, SAY.hero.t);
